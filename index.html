@@ -291,27 +291,16 @@ function renderReleases(list) {
   }).join('');
 }
 
-async function downloadAsset(assetApiUrl, encName) {
+function downloadAsset(assetApiUrl, encName) {
   const name = decodeURIComponent(encName);
-  show('正在连接安全通道下载文件: ' + name + ' ...', 'wait');
-  try {
-    const buf = await downloadWithProgress(
-      assetApiUrl,
-      { 'Authorization': 'Bearer ' + CFG.t, 'Accept': 'application/octet-stream' },
-      'arraybuffer',
-      '正在下载文件：' + name
-    );
-    const url = URL.createObjectURL(new Blob([buf]));
-    const a = document.createElement('a'); a.href = url; a.download = name; a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-    setTimeout(() => setProgress(null), 1200);
-    show('文件下载完成：' + name, 'ok');
-  } catch (e) {
-    setProgress(null);
-    show('文件下载失败：' + e.message, 'err');
-  }
+  const workerBase = 'https://blue-dew-924e.daekeji935.workers.dev';
+  const dlUrl = `${workerBase}?url=${encodeURIComponent(assetApiUrl)}&name=${encName}`;
+  const a = document.createElement('a');
+  a.href = dlUrl;
+  a.download = name;
+  a.click();
+  show('已开始下载：' + name + '（请查看浏览器右上角下载进度）', 'ok');
 }
-
 async function previewOne(enc) {
   const name = decodeURIComponent(enc);
   show('正在解析表格数据: ' + name + ' ...', 'wait');
