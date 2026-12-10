@@ -263,10 +263,10 @@ function renderFiles(list) {
     const iconCls = isTable ? 'icon-xls' : 'icon-doc';
     const iconSvg = isTable ? SVG_XLS : SVG_DOC;
     const tag = isTable ? '数据表格' : '说明文档';
-    const viewBtn = isTable ? `<button class="btn btn-view" onclick="previewOne('${enc}')">${SVG_EYE} 在线预览</button>` : '';
-    return `<div class="file-item"><div style="display:flex;align-items:center;gap:14px;min-width:0;flex:1"><div class="file-icon ${iconCls}">${iconSvg}</div><div class="file-info"><div class="file-name" title="${f.name}">${f.name}</div><div class="file-meta"><span>${tag}</span><span>·</span><span>${formatSize(f.size)}</span></div></div></div><div class="file-actions">${viewBtn}<button class="btn btn-dl" onclick="downloadOne('${enc}')">${SVG_DL} 立即下载</button></div></div>`;
+    return `<div class="file-item"><div style="display:flex;align-items:center;gap:14px;min-width:0;flex:1"><div class="file-icon ${iconCls}">${iconSvg}</div><div class="file-info"><div class="file-name" title="${f.name}">${f.name}</div><div class="file-meta"><span>${tag}</span><span>·</span><span>${formatSize(f.size)}</span></div></div></div><div class="file-actions"><button class="btn btn-dl" onclick="downloadOne('${enc}')">${SVG_DL} 立即下载</button></div></div>`;
   }).join('');
 }
+
 
 async function loadReleases() {
   const box = document.getElementById('relList');
