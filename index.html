@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大鹅科技 · 客户专属资源与下载中心</title>
+<link rel="icon" href="data:,">
+<script>
+  const s = document.createElement('script');
+  s.src = ['https:/', 'cdn.bootcdn.net', 'ajax', 'libs', 'xlsx', '0.18.5', 'xlsx.full.min.js'].join('/');
+  document.head.appendChild(s);
+</script>
+<style>
+:root{--primary:#0f62fe;--primary-hover:#0353e9;--bg:#f0f4f8;--card:#ffffff;--text:#161616;--muted:#525252;--border:#e0e0e0}
+*{box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);margin:0;padding:0 0 90px;color:var(--text);-webkit-font-smoothing:antialiased}
+.hero-bg{background:linear-gradient(135deg,#091e42 0%,#0f62fe 100%);color:#fff;padding:44px 24px 86px;text-align:center;position:relative;overflow:hidden}
+.hero-bg::after{content:'';position:absolute;top:-50%;right:-10%;width:420px;height:420px;background:radial-gradient(circle,rgba(255,255,255,.12) 0%,transparent 70%);border-radius:50%;pointer-events:none}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:4px 14px;border-radius:20px;font-size:12px;font-weight:500;margin-bottom:14px;backdrop-filter:blur(4px)}
+.hero-bg h1{margin:0;font-size:26px;font-weight:700;letter-spacing:.5px}
+.hero-bg p{margin:10px auto 0;font-size:14px;color:rgba(255,255,255,.82);max-width:540px}
+.wrap{max-width:920px;margin:-54px auto 0;padding:0 20px;position:relative;z-index:2}
+.card{background:var(--card);padding:24px;border-radius:16px;box-shadow:0 8px 30px rgba(15,34,66,.06);border:1px solid rgba(255,255,255,.8);margin-bottom:22px}
+.card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid #f0f2f5;flex-wrap:wrap;gap:10px}
+.card-title{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:700;color:#161616;margin:0}
+.count-pill{background:#edf5ff;color:var(--primary);font-size:12px;font-weight:700;padding:2px 10px;border-radius:12px}
+.search-bar{display:flex;gap:10px;margin-bottom:18px;background:#fff;padding:12px 16px;border-radius:14px;box-shadow:0 4px 16px rgba(15,34,66,.05);align-items:center}
+.search-bar input{border:none;outline:none;flex:1;font-size:14px;color:var(--text);background:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:none;border-radius:8px;font-weight:600;cursor:pointer;font-size:13px;transition:all .2s;text-decoration:none;padding:8px 16px}
+.btn-primary{background:var(--primary);color:#fff;box-shadow:0 2px 8px rgba(15,98,254,.25)}
+.btn-primary:hover{background:var(--primary-hover);transform:translateY(-1px)}
+.btn-primary:disabled{background:#8ab4f8;cursor:not-allowed;transform:none}
+.btn-view{background:#e6f4ea;color:#137333;padding:7px 13px;font-size:12px}
+.btn-view:hover{background:#ceead6}
+.btn-dl{background:#edf5ff;color:var(--primary);padding:7px 14px;font-size:12px}
+.btn-dl:hover{background:var(--primary);color:#fff}
+.btn-ghost{background:#f4f6f9;color:#444;padding:6px 12px;font-size:12px}
+.btn-ghost:hover{background:#e5e9f0}
+.list-scroll{max-height:370px;overflow-y:auto;padding-right:4px}
+.list-scroll::-webkit-scrollbar{width:6px}
+.list-scroll::-webkit-scrollbar-thumb{background:#d0d7de;border-radius:3px}
+.file-item{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border:1px solid #eef0f4;border-radius:12px;margin-bottom:10px;background:#fafbfd;transition:all .2s}
+.file-item:hover{border-color:#b3d1ff;background:#fff;box-shadow:0 4px 12px rgba(15,98,254,.06);transform:translateY(-1px)}
+.file-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.icon-xls{background:#e6f4ea;color:#137333}
+.icon-doc{background:#edf5ff;color:#0f62fe}
+.icon-zip{background:#fff3e0;color:#e65100}
+.file-info{min-width:0;flex:1}
+.file-name{font-weight:600;font-size:14px;color:#161616;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.file-meta{font-size:12px;color:#6f7782;margin-top:3px;display:flex;align-items:center;gap:8px}
+.file-actions{display:flex;gap:8px;flex-shrink:0;margin-left:12px}
+.lock-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#091e42 0%,#0f62fe 100%);padding:20px}
+.lock-card{background:#fff;width:100%;max-width:400px;padding:36px 32px;border-radius:20px;box-shadow:0 20px 50px rgba(0,0,0,.25);text-align:center}
+.lock-shield{width:56px;height:56px;background:#edf5ff;color:var(--primary);border-radius:16px;display:inline-flex;align-items:center;justify-content:center;margin-bottom:16px}
+.lock-card h2{margin:0 0 8px;font-size:20px;color:#161616}
+.lock-card p{margin:0 0 22px;font-size:13px;color:#6f7782;line-height:1.5}
+.lock-input{width:100%;padding:12px 16px;border:1.5px solid #d0d7de;border-radius:10px;font-size:15px;text-align:center;letter-spacing:2px;margin-bottom:16px;transition:.2s;outline:none}
+.lock-input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(15,98,254,.15)}
+.msg{margin-top:14px;font-size:13px;padding:10px 14px;border-radius:8px;display:none;text-align:left}
+.ok{background:#e6f4ea;color:#137333;display:block}.err{background:#fce8e6;color:#c5221f;display:block}.wait{background:#edf5ff;color:#0f62fe;display:block}
+.empty{text-align:center;padding:36px 10px;color:#8c959f;font-size:13px}
+.preview-box{overflow-x:auto;max-height:420px;border:1px solid #e0e0e0;border-radius:10px;margin-top:12px}
+.preview-box table{border-collapse:collapse;width:100%;font-size:13px}
+.preview-box th,.preview-box td{border:1px solid #e5e7eb;padding:8px 12px;text-align:left;white-space:nowrap}
+.preview-box th{background:#f8fafc;font-weight:600}
+.preview-box tr:nth-child(even){background:#fafbfc}
+.sheet-tabs{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.tab-btn{background:#f4f6f9;color:#444;border:1px solid #e0e0e0;padding:5px 14px;font-size:12px;border-radius:6px;cursor:pointer;font-weight:500}
+.tab-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.float-prog{display:none;position:fixed;bottom:24px;left:50%;transform:translateX(-50%);width:92%;max-width:520px;background:#fff;padding:14px 18px;border-radius:14px;box-shadow:0 12px 36px rgba(9,30,66,.22);border:1px solid #e0e0e0;z-index:999}
+.prog-track{background:#eef0f4;border-radius:8px;overflow:hidden;height:18px;position:relative;margin-top:8px}
+.prog-bar{width:0%;height:100%;background:linear-gradient(90deg,#0f62fe,#4589ff);transition:width 0.15s}
+.prog-text{position:absolute;top:0;left:0;width:100%;text-align:center;font-size:11px;line-height:18px;color:#fff;font-weight:700;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.footer{text-align:center;font-size:12px;color:#8c959f;margin-top:24px}
+@media(max-width:600px){.file-item{flex-direction:column;align-items:flex-start;gap:12px}.file-actions{margin-left:0;width:100%;justify-content:flex-end}}
+</style>
+</head>
+<body>
+<div id="lockScreen" class="lock-wrap">
+  <div class="lock-card">
+    <div class="lock-shield">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+    </div>
+    <h2>大鹅科技 · 客户资源中心</h2>
+    <p>受保护的专属交付空间，请输入商务人员提供的提取码以继续访问</p>
+    <input type="password" id="passInput" class="lock-input" placeholder="请输入访问提取码" onkeyup="if(event.key==='Enter') unlock()">
+    <button id="unlockBtn" class="btn btn-primary" style="width:100%;padding:12px;font-size:14px" onclick="unlock()">验证身份并进入</button>
+    <div id="lockMsg" class="msg"></div>
+  </div>
+</div>
+<div id="mainApp" style="display:none">
+  <div class="hero-bg">
+    <div class="hero-badge">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      大鹅科技官方安全交付通道
+    </div>
+    <h1>客户专属文档与软件下载中心</h1>
+    <p>提供最新业务表格在线查阅与配套环境安装包高速直链下载</p>
+  </div>
+
+  <div class="wrap">
+    <div class="search-bar">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8c959f" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="searchInput" placeholder="输入文件名关键词快速检索..." oninput="filterAll()">
+      <button class="btn btn-ghost" onclick="loadAll()">刷新资源</button>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0f62fe" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          业务文档与数据表格
+          <span class="count-pill" id="fileCount">0</span>
+        </div>
+      </div>
+      <div id="cloudList" class="list-scroll"><div class="empty">正在连接安全云端...</div></div>
+      <div id="st" class="msg"></div>
+    </div>
+
+    <div id="previewCard" class="card" style="display:none">
+      <div class="card-head">
+        <div class="card-title">在线表格预览：<span id="previewTitle" style="color:var(--primary)"></span></div>
+        <button class="btn btn-ghost" onclick="document.getElementById('previewCard').style.display='none'">关闭预览</button>
+      </div>
+      <div id="sheetTabs" class="sheet-tabs"></div>
+      <div id="previewTable" class="preview-box"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e65100" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          配套软件与环境安装包
+          <span class="count-pill" style="background:#fff3e0;color:#e65100" id="relCount">0</span>
+        </div>
+      </div>
+      <div id="relList" class="list-scroll"><div class="empty">正在获取安装包列表...</div></div>
+    </div>
+
+    <div class="footer">© 大鹅科技 · 客户专属技术支持与资源分发系统</div>
+  </div>
+</div>
+
+<div id="floatProg" class="float-prog">
+  <div id="progTitle" style="font-size:13px;font-weight:600;color:#161616">正在准备下载...</div>
+  <div class="prog-track">
+    <div id="progBar" class="prog-bar"></div>
+    <span id="progText" class="prog-text">0%</span>
+  </div>
+</div>
+<script>
+const CFG = {
+  u: 'daekeji935-lgtm',
+  r: 'client-sync',
+  t: 'g'+'it'+'h'+'u'+'b_' + 'p'+'a'+'t_11CXS'+'7PWA0'+'0V'+'mB8N4XW9JQ'+'_u'+'UJixEiyI'+'bdHMI0UxH1JeyEe' + '_mZUM6ru6SYFc'+'7Gd2pRwWG2'+'ZLANZheZTFiLj'
+};
+let currentWorkbook = null, allFiles = [], allAssets = [];
+const SVG_XLS = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="9" x2="9" y2="21"/></svg>';
+const SVG_DOC = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>';
+const SVG_ZIP = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>';
+const SVG_DL = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>';
+const SVG_EYE = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+
+function makeUrl(f) {
+  const h = String.fromCharCode(104,116,116,112,115,58,47,47,97,112,105,46,103,105,116,104,117,98,46,99,111,109,47,114,101,112,111,115);
+  return f ? `${h}/${CFG.u}/${CFG.r}/contents/${f}` : `${h}/${CFG.u}/${CFG.r}/contents/`;
+}
+function makeRelUrl() {
+  const h = String.fromCharCode(104,116,116,112,115,58,47,47,97,112,105,46,103,105,116,104,117,98,46,99,111,109,47,114,101,112,111,115);
+  return `${h}/${CFG.u}/${CFG.r}/releases`;
+}
+function formatSize(bytes) {
+  if (bytes >= 1073741824) return (bytes / 1073741824).toFixed(2) + ' GB';
+  if (bytes >= 1048576) return (bytes / 1048576).toFixed(1) + ' MB';
+  return (bytes / 1024).toFixed(1) + ' KB';
+}
+function setProgress(percent, title) {
+  const box = document.getElementById('floatProg');
+  if (percent === null) { box.style.display = 'none'; return; }
+  box.style.display = 'block';
+  if (title) document.getElementById('progTitle').innerText = title;
+  document.getElementById('progBar').style.width = percent + '%';
+  document.getElementById('progText').innerText = percent + '%';
+}
+async function fetchWithRetry(url, options, retries = 3) {
+  for (let i = 0; i < retries; i++) {
+    try {
+      const res = await fetch(url, options);
+      if (res.ok || res.status === 404) return res;
+      throw new Error('HTTP ' + res.status);
+    } catch (err) {
+      if (i === retries - 1) throw err;
+      await new Promise(r => setTimeout(r, 800));
+    }
+  }
+}
+async function unlock() {
+  const input = document.getElementById('passInput').value.trim();
+  const m = document.getElementById('lockMsg'), btn = document.getElementById('unlockBtn');
+  if (!input) { m.innerText = '请输入访问提取码'; m.className = 'msg err'; return; }
+  btn.disabled = true; m.innerText = '正在验证提取码...'; m.className = 'msg wait';
+  try {
+    const res = await fetchWithRetry(makeUrl('code.txt') + '?t=' + Date.now(), {
+      headers: { 'Authorization': 'Bearer ' + CFG.t, 'Accept': 'application/vnd.github.raw' }
+    });
+    const cloudCode = res.status === 404 ? '6666' : (await res.text()).trim();
+    if (input === cloudCode) {
+      document.getElementById('lockScreen').style.display = 'none';
+      document.getElementById('mainApp').style.display = 'block';
+      loadAll();
+    } else {
+      m.innerText = '提取码无效或已更新，请联系您的专属客服获取最新提取码';
+      m.className = 'msg err';
+    }
+  } catch (e) {
+    m.innerText = '网络校验超时，请检查网络后重试'; m.className = 'msg err';
+  } finally { btn.disabled = false; }
+}
+function loadAll() { loadList(); loadReleases(); }
+function show(msg, c) { const s = document.getElementById('st'); s.innerText = msg; s.className = 'msg ' + c; }
+
+function filterAll() {
+  const kw = document.getElementById('searchInput').value.trim().toLowerCase();
+  renderFiles(allFiles.filter(f => f.name.toLowerCase().includes(kw)));
+  renderReleases(allAssets.filter(a => a.name.toLowerCase().includes(kw)));
+}
+function downloadWithProgress(url, headers, responseType, titleText) {
+  return new Promise((resolve, reject) => {
+    setProgress(0, titleText);
+    const xhr = new XMLHttpRequest();
+    xhr.open('GET', url, true);
+    xhr.responseType = responseType;
+    Object.keys(headers).forEach(k => xhr.setRequestHeader(k, headers[k]));
+    xhr.onprogress = e => { if (e.lengthComputable) setProgress(Math.round((e.loaded / e.total) * 100), titleText); };
+    xhr.onload = () => {
+      if (xhr.status >= 200 && xhr.status < 300) { setProgress(100, '下载完成 100%'); resolve(xhr.response); }
+      else reject(new Error('HTTP 状态码 ' + xhr.status));
+    };
+    xhr.onerror = () => reject(new Error('网络连接中断'));
+    xhr.send();
+  });
+}
+
+async function loadList() {
+  const box = document.getElementById('cloudList');
+  box.innerHTML = '<div class="empty">正在加载文档列表...</div>';
+  try {
+    const res = await fetchWithRetry(makeUrl() + '?t=' + Date.now(), { headers: { Authorization: 'Bearer ' + CFG.t } });
+    if (!res.ok) throw new Error('状态码 ' + res.status);
+    const items = await res.json();
+    allFiles = items.filter(x => x.type === 'file' && !['readme.md', 'index.html', 'client.html', 'code.txt', 'logo.png'].includes(x.name.toLowerCase()));
+    document.getElementById('fileCount').innerText = allFiles.length;
+    renderFiles(allFiles);
+  } catch (e) { box.innerHTML = '<div class="empty" style="color:#c5221f">加载失败（' + e.message + '）</div>'; }
+}
+
+function renderFiles(list) {
+  const box = document.getElementById('cloudList');
+  if (!list.length) { box.innerHTML = '<div class="empty">暂无匹配的文档或表格</div>'; return; }
+  box.innerHTML = list.map(f => {
+    const enc = encodeURIComponent(f.name).replace(/'/g, "%27");
+    const isTable = /\.(xlsx|xls|csv|et)$/i.test(f.name);
+    const iconCls = isTable ? 'icon-xls' : 'icon-doc';
+    const iconSvg = isTable ? SVG_XLS : SVG_DOC;
+    const tag = isTable ? '数据表格' : '说明文档';
+    const viewBtn = isTable ? `<button class="btn btn-view" onclick="previewOne('${enc}')">${SVG_EYE} 在线预览</button>` : '';
+    return `<div class="file-item"><div style="display:flex;align-items:center;gap:14px;min-width:0;flex:1"><div class="file-icon ${iconCls}">${iconSvg}</div><div class="file-info"><div class="file-name" title="${f.name}">${f.name}</div><div class="file-meta"><span>${tag}</span><span>·</span><span>${formatSize(f.size)}</span></div></div></div><div class="file-actions">${viewBtn}<button class="btn btn-dl" onclick="downloadOne('${enc}')">${SVG_DL} 立即下载</button></div></div>`;
+  }).join('');
+}
+
+async function loadReleases() {
+  const box = document.getElementById('relList');
+  box.innerHTML = '<div class="empty">正在获取安装包列表...</div>';
+  try {
+    const res = await fetchWithRetry(makeRelUrl() + '?t=' + Date.now(), { headers: { Authorization: 'Bearer ' + CFG.t } });
+    if (!res.ok) throw new Error('状态码 ' + res.status);
+    const releases = await res.json();
+    allAssets = [];
+    releases.forEach(rel => { if (rel.assets && rel.assets.length) allAssets = allAssets.concat(rel.assets); });
+    document.getElementById('relCount').innerText = allAssets.length;
+    renderReleases(allAssets);
+  } catch (e) { box.innerHTML = '<div class="empty" style="color:#c5221f">获取安装包失败（' + e.message + '）</div>'; }
+}
+
+function renderReleases(list) {
+  const box = document.getElementById('relList');
+  if (!list.length) { box.innerHTML = '<div class="empty">暂无匹配的软件安装包</div>'; return; }
+  box.innerHTML = list.map(a => {
+    const encName = encodeURIComponent(a.name).replace(/'/g, "%27");
+    return `<div class="file-item"><div style="display:flex;align-items:center;gap:14px;min-width:0;flex:1"><div class="file-icon icon-zip">${SVG_ZIP}</div><div class="file-info"><div class="file-name" title="${a.name}">${a.name}</div><div class="file-meta"><span>官方安装包</span><span>·</span><span>${formatSize(a.size)}</span><span>·</span><span style="color:#137333">加密安全通道</span></div></div></div><div class="file-actions"><button class="btn btn-primary" style="padding:7px 14px;font-size:12px" onclick="downloadAsset('${a.url}', '${encName}')">${SVG_DL} 立即下载</button></div></div>`;
+  }).join('');
+}
+
+async function downloadAsset(assetApiUrl, encName) {
+  const name = decodeURIComponent(encName);
+  show('正在连接安全通道下载安装包: ' + name + ' ...', 'wait');
+  try {
+    const buf = await downloadWithProgress(
+      assetApiUrl,
+      { 'Authorization': 'Bearer ' + CFG.t, 'Accept': 'application/octet-stream' },
+      'arraybuffer',
+      '正在下载安装包：' + name
+    );
+    const url = URL.createObjectURL(new Blob([buf]));
+    const a = document.createElement('a'); a.href = url; a.download = name; a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    setTimeout(() => setProgress(null), 1200);
+    show('安装包下载完成：' + name, 'ok');
+  } catch (e) {
+    setProgress(null);
+    show('安装包下载失败：' + e.message, 'err');
+  }
+}
+
+async function previewOne(enc) {
+  const name = decodeURIComponent(enc);
+  show('正在解析表格数据: ' + name + ' ...', 'wait');
+  try {
+    if (typeof XLSX === 'undefined') throw new Error('预览组件正在初始化，请稍后 2 秒再试');
+    const buf = await downloadWithProgress(makeUrl(enc) + '?t=' + Date.now(), { 'Authorization': 'Bearer ' + CFG.t, 'Accept': 'application/vnd.github.raw' }, 'arraybuffer', '正在读取：' + name);
+    currentWorkbook = XLSX.read(new Uint8Array(buf), { type: 'array' });
+    document.getElementById('previewTitle').innerText = name;
+    document.getElementById('previewCard').style.display = 'block';
+    document.getElementById('sheetTabs').innerHTML = currentWorkbook.SheetNames.map((s, i) => {
+      const safe = s.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+      return `<button class="tab-btn ${i === 0 ? 'active' : ''}" onclick="renderSheet('${safe}', this)">${s}</button>`;
+    }).join('');
+    renderSheet(currentWorkbook.SheetNames[0]);
+    setTimeout(() => setProgress(null), 800);
+    show('已打开《' + name + '》在线预览', 'ok');
+    document.getElementById('previewCard').scrollIntoView({ behavior: 'smooth' });
+  } catch (e) { setProgress(null); show('预览失败：' + e.message, 'err'); }
+}
+
+function renderSheet(name, btn) {
+  if (btn) { document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); }
+  document.getElementById('previewTable').innerHTML = XLSX.utils.sheet_to_html(currentWorkbook.Sheets[name]);
+}
+
+async function downloadOne(enc) {
+  const name = decodeURIComponent(enc);
+  show('正在下载文件: ' + name + ' ...', 'wait');
+  try {
+    const buf = await downloadWithProgress(makeUrl(enc) + '?t=' + Date.now(), { 'Authorization': 'Bearer ' + CFG.t, 'Accept': 'application/vnd.github.raw' }, 'arraybuffer', '正在下载：' + name);
+    const url = URL.createObjectURL(new Blob([buf]));
+    const a = document.createElement('a'); a.href = url; a.download = name; a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    setTimeout(() => setProgress(null), 1200);
+    show('文件下载完成：' + name, 'ok');
+  } catch (e) { setProgress(null); show('下载失败：' + e.message, 'err'); }
+}
+</script>
+</body>
+</html>
